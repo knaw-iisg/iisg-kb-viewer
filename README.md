@@ -1,9 +1,8 @@
 # iisg-kb-viewer
 
 A browser-based viewer for the IISG knowledge graph: the merged output of
-eight ETL pipelines --
+seven ETL pipelines --
 [biblio-etl](https://github.com/knaw-iisg/biblio-etl),
-[archive-etl](https://github.com/knaw-iisg/archive-etl),
 [findingaid-etl](https://github.com/knaw-iisg/findingaid-etl),
 [authorities-etl](https://github.com/knaw-iisg/authorities-etl),
 [dataverse-etl](https://github.com/knaw-iisg/dataverse-etl),
@@ -64,8 +63,8 @@ URL for a differently-hosted store.
     `sdo:Event`: authorities-etl's meeting-name subject headings (no dates)
     and events-etl's actual calendar events (`startDate`/`location`/`image`,
     no `alternateName`) -- one field list, rows with no data just skipped,
-    same reconciliation `ARCHIVE_FIELDS` already does for archive-etl vs
-    findingaid-etl.
+    same reconciliation `ARCHIVE_FIELDS` does for top-level collections vs
+    nested finding-aid components.
 - **Datasets view** (sidebar "Datasets"): all of dataverse-etl's research
   datasets on one page, laid out along
   [DCAT-AP-NL 3.0](https://docs.geostandaarden.nl/dcat/dcat-ap-nl30/)
