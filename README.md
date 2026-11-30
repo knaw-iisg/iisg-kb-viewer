@@ -3,7 +3,7 @@
 A browser-based viewer for the IISG knowledge graph: the merged output of
 seven ETL pipelines --
 [biblio-etl](https://github.com/knaw-iisg/biblio-etl),
-[findingaid-etl](https://github.com/knaw-iisg/findingaid-etl),
+[archive-etl](https://github.com/knaw-iisg/archive-etl),
 [authorities-etl](https://github.com/knaw-iisg/authorities-etl),
 [dataverse-etl](https://github.com/knaw-iisg/dataverse-etl),
 [orcid-etl](https://github.com/knaw-iisg/orcid-etl),
@@ -135,7 +135,7 @@ URL for a differently-hosted store.
   turn and wind over, the counter runs and a VU needle follows the signal
   (Web Audio; the files are served with open CORS). Sides behind IIIF
   Auth show the manifest's own "Access restricted" notice instead.
-- **Hierarchy breadcrumbs**: findingaid-etl's nested archive components
+- **Hierarchy breadcrumbs**: archive-etl's nested archive components
   (collection > series > ... > file, up to 12 levels via `sdo:isPartOf`) get
   a clickable trail on the record page and a read-only path on matching
   search/browse cards. Deliberately not attempted for Dataverse datasets --
