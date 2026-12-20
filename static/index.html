@@ -3003,13 +3003,13 @@
 (function () {
   "use strict";
 
-  // The endpoint defaults to the local QLever instance loaded by the
-  // `triplestore` repo (biblio-etl, archive-etl,
-  // authorities-etl, dataverse-etl, orcid-etl, events-etl, each in its own
-  // named graph). Override with ?endpoint=http://host:port for a
-  // differently-hosted store.
+  // The endpoint defaults to LDMax's IISG QLever index, rebuilt by its
+  // iisg_refresh Airflow DAG from archive-, dataverse-, biblio-,
+  // authorities- and website-etl, each in its own named graph (see G
+  // below). Override with ?endpoint=http://host:port for another store,
+  // e.g. ?endpoint=http://localhost:7878 for a local QLever.
   var params = new URLSearchParams(location.search);
-  var ENDPOINT = params.get("endpoint") || "http://localhost:7878";
+  var ENDPOINT = params.get("endpoint") || "https://sparql.ldmax.nl/iisg";
   var PAGE_SIZE = 20;
 
   var PREFIXES = {
@@ -3050,18 +3050,31 @@
   };
   var LOCAL_HOSTS = ["iisg.amsterdam"];
 
+  // Named-graph IRIs, in one place. LDMax names each dataset's graph after
+  // its PID; if those PIDs change (e.g. to https://iisg.amsterdam/id/dataset/<name>),
+  // edit GRAPH_BASE and/or the names below -- every query reads from here.
+  var GRAPH_BASE = "https://iisg.amsterdam/graph/";
+  var G = {
+    biblio: GRAPH_BASE + "biblio",
+    archive: GRAPH_BASE + "archive",
+    authorities: GRAPH_BASE + "authorities",
+    dataverse: GRAPH_BASE + "dataverse",
+    website: GRAPH_BASE + "website",
+    // Not (yet) loaded at LDMax: queries on these simply come back empty.
+    orcid: GRAPH_BASE + "orcid",
+    iiif: GRAPH_BASE + "iiif",
+    identity: GRAPH_BASE + "identity"
+  };
+
   var GRAPHS = [
-    { iri: "https://iisg.amsterdam/graph/biblio", label: "Biblio", sub: "biblio-etl · library catalogue", color: "#406e8c" },
-    // Retired: archive-marc-etl's graph no longer exists (archive-etl covers
-    // archives on its own); kept so older run-history rows still get a label.
-    { iri: "https://iisg.amsterdam/graph/archive", label: "Archives (retired)", sub: "archive-marc-etl · retired, now in Finding aids", color: "#8c5b40" },
-    { iri: "https://iisg.amsterdam/graph/findingaid", label: "Finding aids", sub: "archive-etl · archival collections and their EAD hierarchies", color: "#5b8c40" },
-    { iri: "https://iisg.amsterdam/graph/authority", label: "Authorities", sub: "authorities-etl · people, places, terms", color: "#7c5ba0" },
-    { iri: "https://iisg.amsterdam/graph/dataverse", label: "Dataverse", sub: "dataverse-etl · research datasets", color: "#a06b3a" },
-    { iri: "https://iisg.amsterdam/graph/orcid", label: "ORCID", sub: "orcid-etl · staff research output", color: "#3a7c6b" },
-    { iri: "https://iisg.amsterdam/graph/events", label: "Events", sub: "events-etl · talks, exhibitions, conferences", color: "#a83e6c" },
-    { iri: "https://iisg.amsterdam/graph/iiif", label: "Images", sub: "iisg-iiif · IIIF scans of archive and library items", color: "#b08a2e" },
-    { iri: "https://iisg.amsterdam/graph/identity", label: "Identity", sub: "identity-etl · cross-system identifier crosswalk", color: "#6b7280" }
+    { iri: G.biblio, label: "Biblio", sub: "biblio-etl · library catalogue", color: "#406e8c" },
+    { iri: G.archive, label: "Archives", sub: "archive-etl · archival collections and their EAD hierarchies", color: "#5b8c40" },
+    { iri: G.authorities, label: "Authorities", sub: "authorities-etl · people, places, terms", color: "#7c5ba0" },
+    { iri: G.dataverse, label: "Dataverse", sub: "dataverse-etl · research datasets", color: "#a06b3a" },
+    { iri: G.website, label: "Events", sub: "website-etl · talks, exhibitions, conferences", color: "#a83e6c" },
+    { iri: G.orcid, label: "ORCID", sub: "orcid-etl · staff research output", color: "#3a7c6b" },
+    { iri: G.iiif, label: "Images", sub: "iisg-iiif · IIIF scans of archive and library items", color: "#b08a2e" },
+    { iri: G.identity, label: "Identity", sub: "identity-etl · cross-system identifier crosswalk", color: "#6b7280" }
   ];
 
   // The one graph that's pure plumbing (hub nodes + sameAs links), not
@@ -3070,7 +3083,7 @@
   // mostly with nothing but an id and a name) don't swamp real results.
   // Still fully queried for identity-cluster expansion (fetchIdentityCluster)
   // and still shown in the per-pipeline Sources breakdown.
-  var IDENTITY_GRAPH = "https://iisg.amsterdam/graph/identity";
+  var IDENTITY_GRAPH = G.identity;
 
   // iisg-iiif's graph: the scans attached to other pipelines' records. Its
   // own subjects -- a manifest (sdo:MediaObject, named after the record it
@@ -3079,7 +3092,7 @@
   // record they belong to instead (see renderRecordImages). Excluded
   // alongside IDENTITY_GRAPH from type counts, type browsing and record
   // totals, so they don't swamp the "kinds of item" tiles.
-  var IIIF_GRAPH = "https://iisg.amsterdam/graph/iiif";
+  var IIIF_GRAPH = G.iiif;
   var NON_CONTENT_GRAPHS = [IDENTITY_GRAPH, IIIF_GRAPH];
 
   function isContentGraph(g) { return NON_CONTENT_GRAPHS.indexOf(g) === -1; }
@@ -3765,7 +3778,7 @@
   function fetchArchiveWithParentCount() {
     if (archiveWithParentCount !== null) return Promise.resolve(archiveWithParentCount);
     var q = "SELECT (COUNT(*) AS ?n) WHERE {\n" +
-      "  GRAPH <https://iisg.amsterdam/graph/findingaid> {\n" +
+      "  GRAPH " + iriRef(G.archive) + " {\n" +
       "    ?c a <https://schema.org/ArchiveComponent> .\n" +
       "    { ?c <http://schema.org/isPartOf> ?p } UNION { ?c <https://schema.org/isPartOf> ?p }\n" +
       "  }\n" +
@@ -3780,7 +3793,7 @@
     return fetchArchiveWithParentCount().then(function (total) {
       var offset = Math.floor(Math.random() * Math.max(total - 1, 1));
       var q = "SELECT ?c ?lbl WHERE {\n" +
-        "  GRAPH <https://iisg.amsterdam/graph/findingaid> {\n" +
+        "  GRAPH " + iriRef(G.archive) + " {\n" +
         "    ?c a <https://schema.org/ArchiveComponent> .\n" +
         "    { ?c <http://schema.org/isPartOf> ?p } UNION { ?c <https://schema.org/isPartOf> ?p }\n" +
         "    OPTIONAL { ?c <http://schema.org/name> ?n1 }\n" +
@@ -3878,7 +3891,7 @@
     mainEl.appendChild(el("div", { class: "results-heading", text: "Loading events…" }));
     var q = "PREFIX schema: <https://schema.org/>\n" +
       "SELECT ?e (SAMPLE(?nm) AS ?name) (SAMPLE(?start) AS ?startDate) (SAMPLE(?url) AS ?imgUrl) WHERE {\n" +
-      "  GRAPH <https://iisg.amsterdam/graph/events> { ?e a schema:Event }\n" +
+      "  GRAPH " + iriRef(G.website) + " { ?e a schema:Event }\n" +
       "  OPTIONAL { ?e schema:name ?nm }\n" +
       "  OPTIONAL { ?e schema:startDate ?start }\n" +
       "  OPTIONAL { ?e schema:image ?img . ?img schema:contentUrl ?url }\n" +
@@ -3947,7 +3960,7 @@
   // graph actually describes each one for. dataverse-etl writes schema.org,
   // so each DCAT property is matched to its schema.org counterpart below;
   // where there is none (theme), the gap is shown, never filled in.
-  var DATAVERSE_GRAPH = "https://iisg.amsterdam/graph/dataverse";
+  var DATAVERSE_GRAPH = G.dataverse;
   var DCAT_SPEC_URL = "https://docs.geostandaarden.nl/dcat/dcat-ap-nl30/";
 
   // key: the field on a fetchDatasets() item; pred/kind: how the dataset
@@ -4349,10 +4362,10 @@
   // come from the last nightly run (fetchRunHistory) -- one small JSON
   // fetch, no SPARQL -- so the page is instant even on a cold store.
   var LANDING_EXPLORE = [
-    { view: "archive", title: "Archives", desc: "Archival collections and their finding aids, from fonds down to single files.", graph: "https://iisg.amsterdam/graph/findingaid" },
-    { view: "books", title: "Books & serials", desc: "The library catalogue: books, periodicals, posters, audio and video.", graph: "https://iisg.amsterdam/graph/biblio" },
-    { view: "person", title: "Persons & organizations", desc: "Who created, is depicted in, or is written about in the collections.", graph: "https://iisg.amsterdam/graph/authority" },
-    { view: "events", title: "Events@IISG", desc: "Talks, exhibitions and conferences at the institute, newest first.", graph: "https://iisg.amsterdam/graph/events" }
+    { view: "archive", title: "Archives", desc: "Archival collections and their finding aids, from fonds down to single files.", graph: G.archive },
+    { view: "books", title: "Books & serials", desc: "The library catalogue: books, periodicals, posters, audio and video.", graph: G.biblio },
+    { view: "person", title: "Persons & organizations", desc: "Who created, is depicted in, or is written about in the collections.", graph: G.authorities },
+    { view: "events", title: "Events@IISG", desc: "Talks, exhibitions and conferences at the institute, newest first.", graph: G.website }
   ];
 
   var LANDING_LINKS = [
@@ -4391,12 +4404,12 @@
     {
       title: "IISG persons on Wikidata",
       desc: "Our authority records linked to a Wikidata item via the identity graph.",
-      query: "PREFIX sdo: <https://schema.org/>\nSELECT ?person (SAMPLE(?n) AS ?name) ?wikidata WHERE {\n  GRAPH <https://iisg.amsterdam/graph/identity> {\n    ?person sdo:sameAs ?hub .\n    ?hub sdo:sameAs ?wikidata .\n    FILTER(STRSTARTS(STR(?wikidata), \"https://www.wikidata.org/\"))\n  }\n  ?person a sdo:Person .\n  OPTIONAL { ?person sdo:name ?n }\n}\nGROUP BY ?person ?wikidata\nLIMIT 100"
+      query: "PREFIX sdo: <https://schema.org/>\nSELECT ?person (SAMPLE(?n) AS ?name) ?wikidata WHERE {\n  GRAPH " + iriRef(G.identity) + " {\n    ?person sdo:sameAs ?hub .\n    ?hub sdo:sameAs ?wikidata .\n    FILTER(STRSTARTS(STR(?wikidata), \"https://www.wikidata.org/\"))\n  }\n  ?person a sdo:Person .\n  OPTIONAL { ?person sdo:name ?n }\n}\nGROUP BY ?person ?wikidata\nLIMIT 100"
     },
     {
       title: "Archives updated most recently",
       desc: "Archival collections, newest description first.",
-      query: "PREFIX sdo: <https://schema.org/>\nSELECT ?archive ?name ?updated WHERE {\n  GRAPH <https://iisg.amsterdam/graph/findingaid> {\n    ?archive sdo:sdDatePublished ?updated .\n    OPTIONAL { ?archive sdo:name ?name }\n  }\n}\nORDER BY DESC(?updated)\nLIMIT 25"
+      query: "PREFIX sdo: <https://schema.org/>\nSELECT ?archive ?name ?updated WHERE {\n  GRAPH " + iriRef(G.archive) + " {\n    ?archive sdo:sdDatePublished ?updated .\n    OPTIONAL { ?archive sdo:name ?name }\n  }\n}\nORDER BY DESC(?updated)\nLIMIT 25"
     }
   ];
 
@@ -4442,7 +4455,7 @@
   function fillLandingEvents(gen, section, grid) {
     var q = "PREFIX schema: <https://schema.org/>\n" +
       "SELECT ?e (SAMPLE(?nm) AS ?name) (SAMPLE(?start) AS ?startDate) (SAMPLE(?url) AS ?imgUrl) WHERE {\n" +
-      "  GRAPH <https://iisg.amsterdam/graph/events> { ?e a schema:Event . ?e schema:startDate ?start }\n" +
+      "  GRAPH " + iriRef(G.website) + " { ?e a schema:Event . ?e schema:startDate ?start }\n" +
       "  OPTIONAL { ?e schema:name ?nm }\n" +
       "  OPTIONAL { ?e schema:image ?img . ?img schema:contentUrl ?url }\n" +
       "} GROUP BY ?e ORDER BY DESC(?startDate) LIMIT 12";
@@ -4649,9 +4662,9 @@
   // same sort yields its newest record numbers -- i.e. the latest
   // catalogued items -- but the date itself isn't shown for those.
   var RECENT_SOURCES = [
-    { title: "In the catalogue", graph: "https://iisg.amsterdam/graph/biblio", showDate: false },
-    { title: "Archives", graph: "https://iisg.amsterdam/graph/findingaid", showDate: true },
-    { title: "Persons & organizations", graph: "https://iisg.amsterdam/graph/authority", showDate: true,
+    { title: "In the catalogue", graph: G.biblio, showDate: false },
+    { title: "Archives", graph: G.archive, showDate: true },
+    { title: "Persons & organizations", graph: G.authorities, showDate: true,
       typeFilter: "FILTER(?t0 IN (sdo:Person, sdo:Organization))" }
   ];
 
@@ -5526,7 +5539,7 @@
     clear(mainEl);
     var wrap = el("div", { class: "home-dash" });
     wrap.appendChild(el("h1", { text: "Trace a record through the graph." }));
-    wrap.appendChild(el("p", { text: "Seven pipelines feed this graph \u2014 biblio-etl, archive-etl, authorities-etl, dataverse-etl, orcid-etl, events-etl and identity-etl \u2014 each asserting into its own named graph, but sharing IRIs (or, where they can't, linked by identity-etl's sdo:sameAs crosswalk) wherever their records describe the same person, place, archive or topic. Search for something, or browse by type below." }));
+    wrap.appendChild(el("p", { text: "Five pipelines feed this graph \u2014 biblio-etl, archive-etl, authorities-etl, dataverse-etl and website-etl \u2014 each asserting into its own named graph, but sharing IRIs wherever their records describe the same person, place, archive or topic. Search for something, or browse by type below." }));
 
     var ex = el("div", { class: "empty-examples" });
     ["dockworkers", "Rotterdam", "International Institute of Social History", "Jan Lucassen"].forEach(function (term) {
@@ -8708,7 +8721,7 @@
     if (rrEventPromise) return rrEventPromise;
     var q = "SELECT ?e (SAMPLE(?n0) AS ?name) (SAMPLE(?s0) AS ?start) (SAMPLE(?en0) AS ?end) (SAMPLE(?d0) AS ?desc)\n" +
       "       (SAMPLE(?img0) AS ?img) (SAMPLE(?th0) AS ?thumb) WHERE {\n" +
-      "  GRAPH <https://iisg.amsterdam/graph/events> { ?e a <https://schema.org/Event> ; <https://schema.org/startDate> ?s0 ; <https://schema.org/name> ?n0 .\n" +
+      "  GRAPH " + iriRef(G.website) + " { ?e a <https://schema.org/Event> ; <https://schema.org/startDate> ?s0 ; <https://schema.org/name> ?n0 .\n" +
       "    OPTIONAL { ?e <https://schema.org/endDate> ?en0 }\n" +
       "    OPTIONAL { ?e <https://schema.org/description> ?d0 }\n" +
       "    OPTIONAL { ?e <https://schema.org/image> ?i . ?i <https://schema.org/contentUrl> ?img0 .\n" +
@@ -8902,7 +8915,7 @@
     var words = rrTermWords(term);
     if (!words.length) return Promise.resolve([]);
     var q = "SELECT ?root (SAMPLE(?rn) AS ?name) (COUNT(DISTINCT ?s) AS ?hits) (SAMPLE(CONCAT(STR(?s), \"\\t\", STR(?o))) AS ?eg) WHERE {\n" +
-      "  GRAPH <https://iisg.amsterdam/graph/findingaid> {\n" +
+      "  GRAPH " + iriRef(G.archive) + " {\n" +
       "    ?s " + RR_TEXT_PROPS.map(iriRef).join("|") + " ?o .\n" +
       words.map(function (w) { return "    FILTER(CONTAINS(LCASE(?o), \"" + escLiteral(w) + "\"))\n"; }).join("") +
       "    ?s <https://schema.org/isPartOf>* ?root .\n" +
@@ -10418,7 +10431,7 @@
     var words = rrTermWords(term);
     if (!words.length) return Promise.resolve([]);
     var q = "SELECT ?s (MAX(?dg) AS ?dig) (MAX(?tm) AS ?title) (SAMPLE(CONCAT(?via, \"\\t\", STR(?o))) AS ?eg) WHERE {\n" +
-      "  GRAPH <https://iisg.amsterdam/graph/biblio> {\n" +
+      "  GRAPH " + iriRef(G.biblio) + " {\n" +
       "    { ?s <https://schema.org/name> ?o . BIND(\"t\" AS ?via) }\n" +
       "    UNION { ?s <https://schema.org/description> ?o . BIND(\"d\" AS ?via) }\n" +
       "    UNION { ?s <https://schema.org/creator> ?p . ?p <https://schema.org/name> ?o . BIND(\"a\" AS ?via) }\n" +
