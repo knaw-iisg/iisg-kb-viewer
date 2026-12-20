@@ -9707,7 +9707,9 @@
         el("span", { class: "rr-slipbtn-m", text: [c.dates, c.phys, sc ? fmtNum(sc) + " scanned" : "not scanned"].filter(Boolean).join(" · ") })
       ]);
       if (sc) b.classList.add("has-scans");
-      b.addEventListener("click", function () { readingNavigate(c.uri); });
+      // search results open the archive's record page (its place in the
+      // hierarchy), not the reading-room trolley
+      b.addEventListener("click", function () { navigate(c.uri); });
       return b;
     }
 
@@ -9754,7 +9756,9 @@
         el("span", { class: "rr-slipbtn-m", text: [fmtNum(h.hits) + (h.hits === 1 ? " match" : " matches"), sc ? fmtNum(sc) + " scanned" : "not scanned"].join(" · ") })
       ]);
       if (sc) b.classList.add("has-scans");
-      b.addEventListener("click", function () { readingNavigate(h.uri); });
+      // both the card and the strip open the record page of the folder or
+      // file the words were found in, shown within the archive's hierarchy
+      b.addEventListener("click", function () { navigate(h.hit); });
       var bare = function (s) { return s.toLowerCase().replace(/[\s.,;:]+$/, ""); };
       var at = [h.hitNo ? (/^[\d.\s-]+$/.test(h.hitNo) ? "no. " : "") + h.hitNo : null,
         h.hitName && bare(h.hitName) !== bare(h.text) ? "“" + h.hitName + "”" : null].filter(Boolean).join(" ");
@@ -9763,7 +9767,7 @@
         el("span", { class: "rr-hitbtn-where", text: where }),
         rrSnippetEl(h.text, words)
       ]);
-      go.addEventListener("click", function () { readingNavigate(h.hit); });
+      go.addEventListener("click", function () { navigate(h.hit); });
       return el("div", { class: "rr-slipcard" }, [b, go]);
     }
 
