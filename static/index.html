@@ -197,15 +197,6 @@
     justify-content: space-between;
   }
 
-  /* Separates the content-browsing views (Archive, Books, ...) from the
-     pipeline-monitoring ones (Graph Runs, Delta) further down the same
-     rail-section -- a plain rule, since the two groups' own headings
-     already carry the label difference. */
-  .rail-subdivider {
-    border-top: 1px solid var(--line);
-    margin: 2px 0;
-  }
-
   .rail-graphs {
     list-style: none;
     padding: 0;
@@ -476,23 +467,6 @@
   .landing-btn.ghost { background: transparent; color: var(--accent-strong); border-color: var(--line); }
   .landing-btn.ghost:hover { border-color: var(--accent); }
 
-  .landing-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    margin: 26px 0 0;
-    padding: 14px 0 0;
-    border-top: 1px solid var(--line);
-  }
-  .landing-stat .n {
-    font-family: var(--font-mono);
-    font-size: 18px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    display: block;
-  }
-  .landing-stat .lbl { font-size: 12px; color: var(--muted); }
-
   .landing-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -539,19 +513,6 @@
   .landing-panel .badges { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 12.5px; }
   .landing-panel .badges svg { width: 20px; height: 20px; }
   .landing-panel .badges svg + svg { background: #1d1d1b; border-radius: 3px; padding: 4px 1px 2px; height: 16px; outline: 1px solid var(--line); }
-  .landing-run {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-soft);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    align-items: center;
-  }
-
-  .landing-growth .growth-bars svg { height: 40px; }
-  .landing-growth-cap { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
-
   .landing-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .landing-links a {
     display: grid;
@@ -688,218 +649,11 @@
   }
   .landing-recent-item .m { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
 
-  /* Example queries */
-  .landing-queries {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 12px;
-  }
-  .landing-query {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    align-items: flex-start;
-    min-width: 0;
-  }
-  .landing-query .t { font-weight: 600; font-size: 14px; }
-  .landing-query .d { font-size: 13px; color: var(--ink-soft); }
-  .landing-query details { width: 100%; font-size: 12px; }
-  .landing-query summary { cursor: pointer; color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
-  .landing-query pre {
-    margin: 8px 0 2px;
-    padding: 10px;
-    background: var(--surface-alt);
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.5;
-    overflow-x: auto;
-  }
-  .landing-query .landing-btn { margin-top: 4px; font-size: 13px; padding: 7px 12px; }
-
   @media (max-width: 560px) {
     .landing h1 { font-size: 28px; }
     .landing-links a { grid-template-columns: 1fr; }
     .landing-links .u { grid-column: 1; grid-row: auto; }
   }
-
-  /* ---------- Nightly run history (Data science view) ----------
-     A month calendar (green/red day tiles) plus a persistent detail panel
-     next to it -- clicking a tile updates the panel, which otherwise
-     defaults to the most recent run so it's never empty on first load.
-     Click rather than hover-only, so it still works on touch. */
-
-  .cal-body { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-  .cal-wrap { flex: 1 1 300px; max-width: 360px; }
-  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .cal-month-label { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
-  .cal-nav-btn {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    width: 26px;
-    height: 26px;
-    line-height: 1;
-    font-size: 14px;
-    color: var(--ink-soft);
-    cursor: pointer;
-  }
-  .cal-nav-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-  .cal-dow {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-align: center;
-    padding-bottom: 4px;
-  }
-  .cal-cell {
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    border: 1px solid transparent;
-    padding: 0;
-  }
-  .cal-cell.empty { visibility: hidden; }
-  div.cal-cell { color: var(--muted); }
-  button.cal-cell { cursor: pointer; color: var(--surface); font-weight: 600; }
-  .cal-cell.today { border-color: var(--accent); }
-  .cal-cell.has-run.ok { background: var(--good); }
-  .cal-cell.has-run.crit { background: var(--crit); }
-  .cal-cell.has-run:hover { filter: brightness(1.1); }
-  .cal-cell.selected { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
-
-  .run-detail-panel-holder { flex: 1 1 260px; min-width: 240px; }
-  .run-detail-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 16px;
-  }
-  .run-detail-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-  .run-detail-head .run-date { font-weight: 600; }
-
-  .run-date { font-family: var(--font-mono); font-size: 13px; }
-  .run-meta { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-  .run-badge {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 2px 9px;
-    border-radius: 20px;
-    border: 1px solid currentColor;
-  }
-  .run-badge.ok { color: var(--good); }
-  .run-badge.warn { color: var(--warn); }
-  .run-badge.crit { color: var(--crit); }
-  .run-pipeline-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 3px 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-  }
-  .run-pipeline-row .status.ok { color: var(--good); }
-  .run-pipeline-row .status.failed { color: var(--crit); }
-
-  /* ---------- Growth view: per-graph daily delta bars ---------- */
-  /* A real grid (not stacked cards) so the label/total/change columns line
-     up across graphs and are easy to scan down. Each "row" is a `display:
-     contents` wrapper -- its cells become direct children of the grid, the
-     wrapper itself renders nothing -- so JS can still group a row's cells
-     together without breaking the column alignment. */
-
-  .growth-table {
-    display: grid;
-    grid-template-columns: minmax(140px, 200px) 110px 150px 1fr;
-    column-gap: 18px;
-    align-items: center;
-  }
-  .growth-table-head { display: contents; }
-  .growth-table-head > div {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 2px;
-  }
-  .growth-row { display: contents; }
-  .growth-row > div { padding: 9px 0; border-bottom: 1px solid var(--line); }
-  .growth-row:last-child > div { border-bottom: none; }
-  .growth-label { display: flex; align-items: center; gap: 7px; font-weight: 500; }
-  .growth-label .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
-  .growth-total { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-soft); }
-  .growth-total[data-breakdown] { border-bottom: 1px dotted var(--muted); }
-  .growth-label-text[data-explain] { border-bottom: 1px dotted var(--muted); }
-  .growth-net { font-family: var(--font-mono); font-size: 12px; }
-  .growth-net.pos { color: var(--good); }
-  .growth-net.neg { color: var(--crit); }
-  .growth-bars { overflow-x: auto; }
-  .growth-bars svg { display: block; }
-  .growth-bars rect[data-delta] { cursor: default; }
-  .growth-asof { font-family: var(--font-mono); font-size: 10.5px; color: var(--warn); white-space: nowrap; }
-
-  @media (max-width: 760px) {
-    .growth-table { grid-template-columns: 1fr; row-gap: 4px; }
-    .growth-table-head { display: none; }
-    .growth-row { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
-    .growth-row > div { padding: 2px 0; border-bottom: none; }
-    .growth-row:last-child { border-bottom: none; }
-  }
-
-  /* Shared hover tooltip -- for the delta bars (native SVG <title> tooltips
-     are inconsistent: slow to appear, and easy to miss on a 1-2px-tall
-     bar) and for the per-graph S/P/O composition breakdown on each row's
-     total. A plain positioned div driven by mouse events, rather than
-     native tooltips, covers both. pre-line (not nowrap) so the breakdown's
-     "\n"-joined lines still break, while the bars' single-line text is
-     unaffected. */
-  .chart-tooltip {
-    position: fixed;
-    pointer-events: none;
-    z-index: 50;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 6px 10px;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--ink);
-    box-shadow: var(--shadow);
-    opacity: 0;
-    white-space: pre-line;
-    line-height: 1.6;
-    transform: translate(-50%, -100%);
-  }
-  .chart-tooltip.visible { opacity: 1; }
-
-  .metric-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px; }
-  .metric-chip {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--ink-soft);
-    padding: 6px 12px;
-    border-radius: 20px;
-    cursor: pointer;
-  }
-  .metric-chip:hover { border-color: var(--accent); }
-  .metric-chip.active { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--surface); }
 
   /* results list */
 
@@ -2016,7 +1770,7 @@
     /* Phones: the full rail would push the page a screen down, so it
        collapses to the brand, one wrapping row of view chips and the
        search box. Trail and endpoint note are desktop-only. */
-    .brand-sub, .rail-heading, .rail-subdivider, .rail-trail, .rail-endpoint { display: none; }
+    .brand-sub, .rail-heading, .rail-trail, .rail-endpoint { display: none; }
     #rail-views { flex-direction: row; flex-wrap: wrap; gap: 6px; }
     .rail-graphs { flex-direction: row; flex-wrap: wrap; gap: 6px; }
     .rail-graph-btn {
@@ -2967,14 +2721,6 @@
         <li><button class="rail-graph-btn" data-view="person"><span>Persons</span></button></li>
         <li><button class="rail-graph-btn" data-view="events"><span>Events@IISG</span></button></li>
       </ul>
-
-      <div class="rail-subdivider"></div>
-
-      <div class="rail-heading"><span>Monitoring</span></div>
-      <ul class="rail-graphs">
-        <li><button class="rail-graph-btn" data-view="datascience"><span>Graph Runs</span></button></li>
-        <li><button class="rail-graph-btn" data-view="growth"><span>Delta</span></button></li>
-      </ul>
     </div>
 
     <div class="rail-section rail-trail" style="flex: 1;">
@@ -3558,6 +3304,7 @@
   }
 
   function fmtNum(n) { return Number(n).toLocaleString("en-US"); }
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
 
   // The "statements" section's incoming column streams in via several
   // parallel, paginated loadGroupPage() calls -- for a heavily-referenced
@@ -3691,7 +3438,7 @@
   function navigateToView(viewName) {
     currentUri = null;
     searchInput.value = "";
-    // Heading to a non-explore named view (Events, Graph Runs, Delta) ends
+    // Heading to a non-explore named view (Events, Datasets) ends
     // the current explore session; heading to person/archive/books starts
     // (or restarts) one -- renderExploreLanding sets exploreMode itself,
     // via renderPersonLanding/renderArchiveLanding/renderBooksLanding.
@@ -3714,8 +3461,6 @@
     else if (viewName === "books") renderBooksLanding();
     else if (viewName === "events") renderEventsLanding();
     else if (viewName === "datasets") renderDatasetsView();
-    else if (viewName === "datascience") renderDataScience();
-    else if (viewName === "growth") renderGrowth();
     else if (viewName === "person") renderPersonLanding();
     else if (viewName === "readingroom") renderReadingDesk();
     else renderLanding(); // "home", and the fallback default
@@ -4357,10 +4102,8 @@
 
   // ---------- Landing page (view:home) ----------
   // What a first-time visitor sees on the bare site: what the Knowledge
-  // Base is, where to start, what links outward (Wikidata, RKD), the
-  // monitoring views, and where to query the data directly. Live numbers
-  // come from the last nightly run (fetchRunHistory) -- one small JSON
-  // fetch, no SPARQL -- so the page is instant even on a cold store.
+  // Base is, where to start, what links outward (Wikidata, RKD), and
+  // what was added recently.
   var LANDING_EXPLORE = [
     { view: "archive", title: "Archives", desc: "Archival collections and their finding aids, from fonds down to single files.", graph: G.archive },
     { view: "books", title: "Books & serials", desc: "The library catalogue: books, periodicals, posters, audio and video.", graph: G.biblio },
@@ -4369,8 +4112,6 @@
   ];
 
   var LANDING_LINKS = [
-    { href: "https://kg.zijdeman.nl", title: "Query the Knowledge Graph", desc: "SPARQL against the QLever store, with autocompletion.", url: "kg.zijdeman.nl" },
-    { href: "https://graphs.zijdeman.nl", title: "APIs", desc: "Programmatic access to the named graphs.", url: "graphs.zijdeman.nl" },
     { href: "https://github.com/knaw-iisg/", title: "Source code", desc: "All pipelines and this viewer, MIT licensed.", url: "github.com/knaw-iisg" }
   ];
 
@@ -4378,57 +4119,6 @@
     var s = el("div", { class: "dash-section" });
     s.appendChild(el("div", { class: "dash-heading", text: heading }));
     return s;
-  }
-
-  function landingStatEl(n, label) {
-    return el("div", { class: "landing-stat" }, [
-      el("span", { class: "n", text: n }),
-      el("span", { class: "lbl", text: label })
-    ]);
-  }
-
-  // Ready-to-run examples for the QLever UI at kg.zijdeman.nl, whose
-  // ?query= parameter prefills its editor.
-  var QLEVER_UI = "https://kg.zijdeman.nl/iisg-kg";
-  var LANDING_QUERIES = [
-    {
-      title: "How big is each graph?",
-      desc: "Triples per named graph — one graph per source pipeline.",
-      query: "SELECT ?graph (COUNT(*) AS ?triples) WHERE {\n  GRAPH ?graph { ?s ?p ?o }\n}\nGROUP BY ?graph\nORDER BY DESC(?triples)"
-    },
-    {
-      title: "Most written-about persons",
-      desc: "Persons who are the subject of the most works in the collections.",
-      query: "PREFIX sdo: <https://schema.org/>\nSELECT ?person (SAMPLE(?n) AS ?name) (COUNT(DISTINCT ?work) AS ?works) WHERE {\n  ?work sdo:about ?person .\n  ?person a sdo:Person .\n  OPTIONAL { ?person sdo:name ?n }\n}\nGROUP BY ?person\nORDER BY DESC(?works)\nLIMIT 50"
-    },
-    {
-      title: "IISG persons on Wikidata",
-      desc: "Our authority records linked to a Wikidata item via the identity graph.",
-      query: "PREFIX sdo: <https://schema.org/>\nSELECT ?person (SAMPLE(?n) AS ?name) ?wikidata WHERE {\n  GRAPH " + iriRef(G.identity) + " {\n    ?person sdo:sameAs ?hub .\n    ?hub sdo:sameAs ?wikidata .\n    FILTER(STRSTARTS(STR(?wikidata), \"https://www.wikidata.org/\"))\n  }\n  ?person a sdo:Person .\n  OPTIONAL { ?person sdo:name ?n }\n}\nGROUP BY ?person ?wikidata\nLIMIT 100"
-    },
-    {
-      title: "Archives updated most recently",
-      desc: "Archival collections, newest description first.",
-      query: "PREFIX sdo: <https://schema.org/>\nSELECT ?archive ?name ?updated WHERE {\n  GRAPH " + iriRef(G.archive) + " {\n    ?archive sdo:sdDatePublished ?updated .\n    OPTIONAL { ?archive sdo:name ?name }\n  }\n}\nORDER BY DESC(?updated)\nLIMIT 25"
-    }
-  ];
-
-  function exampleQueryEl(q) {
-    var card = el("div", { class: "landing-query" });
-    card.appendChild(el("div", { class: "t", text: q.title }));
-    card.appendChild(el("div", { class: "d", text: q.desc }));
-    var details = el("details");
-    details.appendChild(el("summary", { text: "Show SPARQL" }));
-    details.appendChild(el("pre", { text: q.query }));
-    card.appendChild(details);
-    card.appendChild(el("a", {
-      class: "landing-btn ghost",
-      href: QLEVER_UI + "?query=" + encodeURIComponent(q.query),
-      target: "_blank",
-      rel: "noopener",
-      text: "Open in QLever ↗"
-    }));
-    return card;
   }
 
   // Authority headings carry cataloguing punctuation ("Elsken, Ed van der,")
@@ -4718,34 +4408,6 @@
     });
   }
 
-  // Records per night over the last two weeks of runs, as the same
-  // green/red bars the Delta view draws per graph.
-  function recordCount(run) {
-    var counts = run.graph_subject_counts || {}, n = 0;
-    Object.keys(counts).forEach(function (g) { if (isContentGraph(g)) n += counts[g]; });
-    return n;
-  }
-
-  function fillLandingGrowth(box, runs) {
-    var recent = runs.slice(-15);
-    if (recent.length < 2) return;
-    var series = successSeries(recent, recordCount, runSucceeded);
-    if (series.last === null) return;
-    var net = series.last - series.first;
-    var chart = el("div", { class: "growth-bars" });
-    chart.innerHTML = deltaBarsSvg(series.slots);
-    var svg = chart.firstChild;
-    svg.setAttribute("width", "100%");
-    svg.setAttribute("preserveAspectRatio", "none");
-    Array.prototype.forEach.call(svg.querySelectorAll("rect[data-delta]"), function (r) {
-      var t = document.createElementNS("http://www.w3.org/2000/svg", "title");
-      t.textContent = r.getAttribute("data-date") + ": " + r.getAttribute("data-delta") + (r.hasAttribute("data-failed") ? "" : " records");
-      r.appendChild(t);
-    });
-    box.appendChild(chart);
-    box.appendChild(el("div", { class: "landing-growth-cap", text: (net >= 0 ? "+" : "") + fmtNum(net) + " records since " + fmtRunDateShort(series.firstDate) + " (successful runs only)" }));
-  }
-
   function renderLanding() {
     currentUri = null;
     renderTrail();
@@ -4777,9 +4439,6 @@
       ex.appendChild(b);
     });
     wrap.appendChild(ex);
-
-    var stats = el("div", { class: "landing-stats" });
-    wrap.appendChild(stats);
 
     // Explore
     var exploreSec = landingSectionEl("Start exploring");
@@ -4819,51 +4478,27 @@
     var eventsGrid = el("div", { class: "event-grid landing-events" }, [el("div", { class: "dash-loading", text: "Loading events…" })]);
     eventsSec.appendChild(eventsGrid);
 
-    // Linked Data + Monitoring, side by side
+    // Linked Data
     var panelsSec = el("div", { class: "dash-section" });
     var panels = el("div", { class: "landing-panels" });
 
     var linked = el("div", { class: "landing-panel" });
     linked.appendChild(el("h2", { text: "Linked beyond the IISG" }));
     linked.appendChild(el("p", { text: "The Knowledge Base is Linked Data, so it can point outside our own organisation. Open a person and see their links to Wikidata and RKD Artists — including portraits, where those sources have one." }));
-    linked.appendChild(el("div", { class: "badges" }, [wikidataIconEl(), rkdIconEl(), el("span", { text: "Wikidata · RKD Artists · ORCID" })]));
+    linked.appendChild(el("div", { class: "badges" }, [wikidataIconEl(), rkdIconEl(), el("span", { text: "Wikidata · RKD Artists" })]));
     var featured = el("div", { class: "featured-person" }, [el("div", { class: "dash-loading", text: "Finding someone to introduce…" })]);
     linked.appendChild(featured);
     panels.appendChild(linked);
 
-    var monitor = el("div", { class: "landing-panel" });
-    monitor.appendChild(el("h2", { text: "Track daily updates" }));
-    monitor.appendChild(el("p", { text: "The graph is rebuilt every night from the IISG’s source systems. The monitoring views show each run and what changed — such as newly entered metadata." }));
-    var runLine = el("div", { class: "landing-run", text: "Loading last run…" });
-    monitor.appendChild(runLine);
-    var growth = el("div", { class: "landing-growth" });
-    monitor.appendChild(growth);
-    var monActions = el("div", { class: "actions" });
-    [["datascience", "Graph runs"], ["growth", "What changed (Delta)"]].forEach(function (v) {
-      var b = el("button", { class: "landing-btn ghost", text: v[1] });
-      b.addEventListener("click", function () { navigateToView(v[0]); });
-      monActions.appendChild(b);
-    });
-    monitor.appendChild(monActions);
-    panels.appendChild(monitor);
-
     panelsSec.appendChild(panels);
 
-    // Recently added -- right under the monitoring panel it belongs to
+    // Recently added
     var recentSec = landingSectionEl("Recently added");
     var recentGrid = el("div", { class: "landing-recent" });
     recentSec.appendChild(recentGrid);
     wrap.appendChild(panelsSec);
     wrap.appendChild(recentSec);
     wrap.appendChild(eventsSec);
-
-    // Example queries
-    var querySec = landingSectionEl("Try a query");
-    querySec.appendChild(el("p", { class: "landing-note", text: "Each opens, ready to run, in the QLever query editor at kg.zijdeman.nl — change it and run your own." }));
-    var queryGrid = el("div", { class: "landing-queries" });
-    LANDING_QUERIES.forEach(function (q) { queryGrid.appendChild(exampleQueryEl(q)); });
-    querySec.appendChild(queryGrid);
-    wrap.appendChild(querySec);
 
     // Open data & code
     var openSec = landingSectionEl("Open data & open source");
@@ -4887,32 +4522,6 @@
     fillLandingEvents(gen, eventsSec, eventsGrid);
     fillFeaturedPerson(gen, featured);
     fillRecentlyAdded(gen, recentGrid);
-    fetchRunHistory().then(function (runs) {
-      if (gen !== viewGeneration) return;
-      var last = runs && runs.length ? runs[runs.length - 1] : null;
-      if (!last) { runLine.textContent = "No runs recorded yet."; return; }
-      var counts = last.graph_counts || {};
-      var total = 0, records = 0;
-      Object.keys(counts).forEach(function (g) {
-        total += counts[g];
-        if (isContentGraph(g)) records += (last.graph_subject_counts || {})[g] || 0;
-      });
-      if (records) stats.appendChild(landingStatEl(fmtNum(records), "records"));
-      stats.appendChild(landingStatEl(fmtNum(total), "linked-data facts"));
-      if (last.interlinked_authority_iris) stats.appendChild(landingStatEl(fmtNum(last.interlinked_authority_iris), "identities linked across systems"));
-      stats.appendChild(landingStatEl(fmtRunDateShort(last.started_at), "last updated"));
-
-      clear(runLine);
-      var status = runStatus(last);
-      runLine.appendChild(el("span", { text: "Last run " + fmtRunDate(last.started_at) }));
-      runLine.appendChild(el("span", { class: "run-badge " + status.cls, text: status.text }));
-      runLine.appendChild(el("span", { text: fmtDuration(last.duration_s) }));
-      fillLandingGrowth(growth, runs);
-    }).catch(function () {
-      if (gen !== viewGeneration) return;
-      stats.remove();
-      runLine.textContent = "Run history unavailable right now.";
-    });
   }
 
   // Brand/logo click -- back to the landing page, same as the bare site
@@ -4970,567 +4579,6 @@
       grid.appendChild(el("div", { class: "column-empty", text: "Store unreachable." }));
     });
     return section;
-  }
-
-  // ---------- Nightly run history ----------
-  // nightly-harvest.sh (triplestore repo, runs on the VPS as a systemd
-  // timer at 3am) appends one JSON line per harvest to run-history.jsonl --
-  // timing, per-pipeline ok/failed status, the resulting per-graph triple
-  // counts, and the authority-interlinking count (see that repo's
-  // deploy/record_run_history.py). iisgBrowser.py's /api/run-history reads
-  // it across the silk/kbviewer user boundary. Both the "Data science" run
-  // list and the "Growth" delta charts read from this one endpoint -- cached
-  // here so switching between those two views doesn't re-fetch.
-  var runHistoryPromise = null;
-  function fetchRunHistory() {
-    if (!runHistoryPromise) {
-      runHistoryPromise = fetch("/api/run-history").then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      }).catch(function (err) {
-        runHistoryPromise = null; // let the next view that needs it retry
-        throw err;
-      });
-    }
-    return runHistoryPromise;
-  }
-
-  function fmtDuration(seconds) {
-    seconds = Math.round(seconds || 0);
-    var h = Math.floor(seconds / 3600);
-    var m = Math.floor((seconds % 3600) / 60);
-    var s = seconds % 60;
-    if (h) return h + "h " + m + "m";
-    if (m) return m + "m " + s + "s";
-    return s + "s";
-  }
-
-  function fmtRunDate(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return iso;
-    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
-      ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  }
-
-  function fmtRunDateShort(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return iso;
-    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  }
-
-  function runStatus(run) {
-    var pipelines = run.pipelines || [];
-    var failed = pipelines.filter(function (p) { return p.status !== "ok"; }).length;
-    if (!failed && run.pipelines_exit === 0) return { cls: "ok", text: "OK" };
-    if (pipelines.length && failed < pipelines.length) return { cls: "warn", text: failed + " of " + pipelines.length + " failed" };
-    return { cls: "crit", text: "failed" };
-  }
-
-  // Detail panel content for one run -- always rendered in full (no
-  // click-to-expand chevron) since it now lives in its own persistent
-  // section next to the calendar, not inline in a list row.
-  function runDetailPanelEl(run) {
-    var panel = el("div", { class: "run-detail-panel" });
-    if (!run) {
-      panel.appendChild(el("div", { class: "column-empty", text: "Pick a highlighted day for that run’s detail." }));
-      return panel;
-    }
-    var head = el("div", { class: "run-detail-head" });
-    head.appendChild(el("span", { class: "run-date", text: fmtRunDate(run.started_at) }));
-    var status = runStatus(run);
-    head.appendChild(el("span", { class: "run-badge " + status.cls, text: status.text }));
-    panel.appendChild(head);
-
-    var meta = el("div", { class: "run-meta" });
-    meta.appendChild(el("span", { text: fmtDuration(run.duration_s) }));
-    if (run.graph_counts) {
-      var total = Object.keys(run.graph_counts).reduce(function (s, k) { return s + run.graph_counts[k]; }, 0);
-      meta.appendChild(el("span", { text: fmtNum(total) + " triples" }));
-    }
-    panel.appendChild(meta);
-
-    (run.pipelines || []).forEach(function (p) {
-      var pr = el("div", { class: "run-pipeline-row" });
-      pr.appendChild(el("span", { text: p.name }));
-      pr.appendChild(el("span", { class: "status " + (p.status === "ok" ? "ok" : "failed"), text: p.status + " · " + p.duration_s + "s" }));
-      panel.appendChild(pr);
-    });
-    if (typeof run.interlinked_authority_iris === "number") {
-      var ir = el("div", { class: "run-pipeline-row" });
-      ir.appendChild(el("span", { text: "Authority IRIs interlinked" }));
-      ir.appendChild(el("span", { text: fmtNum(run.interlinked_authority_iris) }));
-      panel.appendChild(ir);
-    }
-    return panel;
-  }
-
-  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
-
-  // Local-calendar-day key (not UTC) -- a run's started_at is an ISO
-  // string with its own offset, so this reflects the viewer's own
-  // calendar day, same as any other date display in the app.
-  function dateKeyLocal(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return null;
-    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
-  }
-
-  var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var DOW_LABELS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
-
-  // onPick fires on hover (mouseover) as well as click/focus -- cheap
-  // either way, since it only swaps the small detail panel and toggles one
-  // CSS class, not a re-render of the grid itself. click/focus stay wired
-  // too so a tap (touch) or keyboard tab still works where there's no
-  // hover.
-  function calendarGridEl(runsByDate, year, month, selectedKey, onPick) {
-    var grid = el("div", { class: "cal-grid" });
-    DOW_LABELS.forEach(function (d) { grid.appendChild(el("div", { class: "cal-dow", text: d })); });
-
-    var first = new Date(year, month, 1);
-    var leading = (first.getDay() + 6) % 7; // Monday-first: JS getDay() is 0=Sun..6=Sat
-    var daysInMonth = new Date(year, month + 1, 0).getDate();
-    var todayKey = dateKeyLocal(new Date().toISOString());
-
-    for (var i = 0; i < leading; i++) grid.appendChild(el("div", { class: "cal-cell empty" }));
-
-    for (var day = 1; day <= daysInMonth; day++) {
-      var key = year + "-" + pad2(month + 1) + "-" + pad2(day);
-      var run = runsByDate[key];
-      var cls = "cal-cell";
-      if (key === todayKey) cls += " today";
-      if (key === selectedKey) cls += " selected";
-      if (run) {
-        // Binary tile color (plain ok/not-ok), even though runStatus's own
-        // "warn" (some pipelines failed) vs "crit" (all of them did) stays
-        // meaningful in the detail panel's badge text -- a calendar reads
-        // better as green/red than a three-way distinction per square.
-        cls += " has-run " + (runStatus(run).cls === "ok" ? "ok" : "crit");
-        var cell = el("button", { class: cls, text: String(day) });
-        var pick = (function (k) { return function (e) { onPick(k, e.currentTarget); }; })(key);
-        cell.addEventListener("mouseover", pick);
-        cell.addEventListener("focus", pick);
-        cell.addEventListener("click", pick);
-        grid.appendChild(cell);
-      } else {
-        grid.appendChild(el("div", { class: cls, text: String(day) }));
-      }
-    }
-    return grid;
-  }
-
-  function nightlyRunsCalendarSection() {
-    var section = el("div", { class: "dash-section" });
-    section.appendChild(el("div", { class: "dash-heading" }, [
-      document.createTextNode("Nightly runs"),
-      el("span", { text: "green = ok, red = a pipeline failed — hover a day for detail" })
-    ]));
-    var loading = el("div", { class: "dash-loading", text: "Loading run history…" });
-    section.appendChild(loading);
-    var body = el("div", { class: "cal-body" });
-    section.appendChild(body);
-
-    fetchRunHistory().then(function (runs) {
-      section.removeChild(loading);
-      if (!runs.length) {
-        body.appendChild(el("div", { class: "column-empty", text: "No nightly-run history yet — the next 03:00 harvest will add the first entry here." }));
-        return;
-      }
-
-      var runsByDate = {};
-      runs.forEach(function (r) {
-        var k = dateKeyLocal(r.started_at);
-        if (k) runsByDate[k] = r; // runs are ascending, so a repeated date keeps the latest
-      });
-
-      var latest = runs[runs.length - 1];
-      var latestDate = new Date(latest.started_at);
-      var viewYear = latestDate.getFullYear(), viewMonth = latestDate.getMonth();
-      var selectedKey = dateKeyLocal(latest.started_at);
-      var selectedCellEl = null;
-
-      var calWrap = el("div", { class: "cal-wrap" });
-      var header = el("div", { class: "cal-header" });
-      var prevBtn = el("button", { class: "cal-nav-btn", text: "‹" });
-      var monthLabel = el("div", { class: "cal-month-label" });
-      var nextBtn = el("button", { class: "cal-nav-btn", text: "›" });
-      header.appendChild(prevBtn);
-      header.appendChild(monthLabel);
-      header.appendChild(nextBtn);
-      calWrap.appendChild(header);
-      var gridHolder = el("div", {});
-      calWrap.appendChild(gridHolder);
-      body.appendChild(calWrap);
-
-      var detailHolder = el("div", { class: "run-detail-panel-holder" });
-      body.appendChild(detailHolder);
-
-      // Hovering across the grid shouldn't rebuild it on every cell --
-      // that's the one thing that would make mouseover noticeably more
-      // work than click. This just toggles the "selected" class on two
-      // elements and swaps the (small) detail panel; redrawGrid() below,
-      // which actually rebuilds the DOM, only runs for month navigation.
-      function pick(key, cellEl) {
-        if (selectedCellEl && selectedCellEl !== cellEl) selectedCellEl.classList.remove("selected");
-        selectedKey = key;
-        selectedCellEl = cellEl || null;
-        if (selectedCellEl) selectedCellEl.classList.add("selected");
-        clear(detailHolder);
-        detailHolder.appendChild(runDetailPanelEl(runsByDate[selectedKey] || null));
-      }
-
-      function redrawGrid() {
-        monthLabel.textContent = MONTH_NAMES[viewMonth] + " " + viewYear;
-        clear(gridHolder);
-        gridHolder.appendChild(calendarGridEl(runsByDate, viewYear, viewMonth, selectedKey, pick));
-        selectedCellEl = gridHolder.querySelector(".cal-cell.selected");
-      }
-
-      prevBtn.addEventListener("click", function () {
-        viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-        redrawGrid();
-      });
-      nextBtn.addEventListener("click", function () {
-        viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-        redrawGrid();
-      });
-
-      redrawGrid();
-      detailHolder.appendChild(runDetailPanelEl(runsByDate[selectedKey] || null));
-    }).catch(function (err) {
-      section.removeChild(loading);
-      body.appendChild(el("div", { class: "column-empty", text: "Couldn’t load run history: " + err.message }));
-    });
-
-    return section;
-  }
-
-  function renderDataScience() {
-    clear(mainEl);
-    var wrap = el("div", { class: "home-dash" });
-    wrap.appendChild(el("h1", { text: "How the graph is built, run by run." }));
-    wrap.appendChild(el("p", { text: "Live triple counts per pipeline, and the history of each nightly harvest that produced them — how long it took, which pipelines succeeded, and how well the result interlinks. See the Delta view for how these counts change night over night." }));
-    wrap.appendChild(pipelinesDashSection());
-    wrap.appendChild(nightlyRunsCalendarSection());
-    mainEl.appendChild(wrap);
-  }
-
-  // ---------- Growth view: per-graph day-over-day triple deltas ----------
-  // Same run-history.jsonl as above, read as a time series instead of a
-  // run log: for each graph, how many triples it gained or lost between
-  // one nightly snapshot and the next, as a strip of bars (one per run) --
-  // and the same for the authority-interlinking count, as a proxy for
-  // whether cross-pipeline linking is keeping pace with new data.
-
-  // Each bar is actually two rects: a thin visible one sized to the delta,
-  // plus a full-height transparent one behind it that owns the whole
-  // column's hover area -- without it a small day-to-day change renders as
-  // a 1-2px sliver that's genuinely hard to land a cursor on, which is why
-  // hovering "didn't always work" with a single <title>-bearing rect.
-  // Change between successful runs, per graph or summed. A failed run
-  // (the pipeline crashed, or its graph is missing or stale that night)
-  // gets no delta: comparing against it would show a fake crash and a fake
-  // recovery the next night. Each later successful run is compared with
-  // the last successful one before it instead.
-  var PIPELINE_GRAPH_NAME = { authorities: "authority" };
-
-  function runSucceeded(run) { return runStatus(run).cls === "ok"; }
-
-  function graphPipelineOk(run, iri) {
-    var graphName = iri.split("/").pop();
-    var p = (run.pipelines || []).filter(function (p) {
-      return (PIPELINE_GRAPH_NAME[p.name] || p.name) === graphName;
-    })[0];
-    return p ? p.status === "ok" : runSucceeded(run);
-  }
-
-  // One slot per run after the first: {date, delta} for a successful run
-  // (delta null when there's no earlier successful run to compare with),
-  // {date, failed: true} otherwise. first/last are the earliest and latest
-  // successful values, for the total and net-change columns.
-  function successSeries(runs, valueOf, okOf) {
-    var slots = [], prev = null, first = null, firstDate = null, lastDate = null;
-    runs.forEach(function (r, i) {
-      var v = valueOf(r);
-      var ok = typeof v === "number" && okOf(r);
-      if (i > 0) slots.push(ok ? { date: r.started_at, delta: prev === null ? null : v - prev } : { date: r.started_at, failed: true });
-      if (ok) { if (first === null) { first = v; firstDate = r.started_at; } prev = v; lastDate = r.started_at; }
-    });
-    return { slots: slots, first: first, firstDate: firstDate, last: prev, lastDate: lastDate };
-  }
-
-  function deltaBarsSvg(slots) {
-    var barW = 6, gap = 2, h = 36, mid = h / 2;
-    var w = Math.max(slots.length * (barW + gap), barW);
-    var maxAbs = Math.max.apply(null, slots.map(function (s) { return s.delta ? Math.abs(s.delta) : 0; }).concat([1]));
-    var scale = (mid - 2) / maxAbs;
-    var marks = slots.map(function (s, i) {
-      var x = i * (barW + gap);
-      var dateText = fmtRunDateShort(s.date);
-      var hit = function (deltaText) {
-        return '<rect x="' + x + '" y="0" width="' + barW + '" height="' + h + '" fill="transparent" data-delta="' + deltaText + '" data-date="' + dateText + '"' + (s.failed ? ' data-failed=""' : "") + '/>';
-      };
-      if (s.failed) {
-        return '<circle cx="' + (x + barW / 2) + '" cy="' + mid + '" r="2.4" style="fill:var(--surface);stroke:var(--warn);stroke-width:1.3"/>' +
-          hit("no successful run");
-      }
-      if (s.delta === null) return "";
-      var d = s.delta;
-      var barH = Math.max(Math.abs(d) * scale, d === 0 ? 1 : 2);
-      var y = d >= 0 ? mid - barH : mid;
-      var color = d > 0 ? "var(--good)" : (d < 0 ? "var(--crit)" : "var(--muted)");
-      return '<rect x="' + x + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + barH.toFixed(1) + '" rx="1" style="fill:' + color + '"/>' +
-        hit((d >= 0 ? "+" : "") + Number(d).toLocaleString("en-US"));
-    }).join("");
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '">' +
-      '<line x1="0" y1="' + mid + '" x2="' + w + '" y2="' + mid + '" style="stroke:var(--line);stroke-width:1"/>' + marks + '</svg>';
-  }
-
-  // A count on its own doesn't say much about a graph's shape -- e.g.
-  // whether it's a few entities with lots of properties each, or many
-  // entities with sparse ones. breakdown (if given) is that graph's latest
-  // subject/predicate/object counts, shown as a hover tooltip on the total
-  // figure: each as a share of the S+P+O sum (so the three percentages
-  // always add to 100%, reading as "how is this graph's data split between
-  // subjects/predicates/objects" rather than against an unrelated total).
-  function fmtPct(pct) {
-    if (pct === null || pct === undefined || !isFinite(pct)) return null;
-    var abs = Math.abs(pct);
-    var decimals = abs > 0 && abs < 1 ? 2 : (abs < 10 ? 1 : 0);
-    return pct.toFixed(decimals) + "%";
-  }
-
-  function breakdownTooltipText(b) {
-    if (!b) return null;
-    var parts = [["Subjects", b.subjects], ["Predicates", b.predicates], ["Objects", b.objects]]
-      .filter(function (pair) { return typeof pair[1] === "number"; });
-    var denom = parts.reduce(function (s, pair) { return s + pair[1]; }, 0);
-    if (!denom) return null;
-    return parts.map(function (pair) {
-      var pct = fmtPct(pair[1] / denom * 100);
-      return pair[0] + ": " + fmtNum(pair[1]) + (pct ? " (" + pct + ")" : "");
-    }).join("\n");
-  }
-
-  function growthRowEl(info, series, breakdown) {
-    var hasData = series.last !== null;
-    var netChange = hasData ? series.last - series.first : 0;
-
-    var row = el("div", { class: "growth-row" });
-
-    var label = el("div", { class: "growth-label" });
-    var dot = document.createElement("span"); dot.className = "dot"; dot.style.background = info.color;
-    label.appendChild(dot);
-    var labelText = el("span", { class: "growth-label-text", text: info.label });
-    if (info.sub) labelText.setAttribute("data-explain", info.sub);
-    label.appendChild(labelText);
-    row.appendChild(label);
-
-    var totalEl = el("div", { class: "growth-total", text: hasData ? fmtNum(series.last) : "\u2014" });
-    var lastSlot = series.slots[series.slots.length - 1];
-    if (hasData && lastSlot && lastSlot.failed) {
-      // Latest run failed for this row: the figure is from the last good one.
-      totalEl.appendChild(el("span", { class: "growth-asof", text: " as of " + fmtRunDateShort(series.lastDate) }));
-    }
-    var tipText = breakdownTooltipText(breakdown);
-    if (tipText) totalEl.setAttribute("data-breakdown", tipText);
-    row.appendChild(totalEl);
-
-    var netEl = el("div", {
-      class: "growth-net " + (netChange >= 0 ? "pos" : "neg"),
-      text: hasData ? (netChange >= 0 ? "+" : "") + fmtNum(netChange) : "\u2014"
-    });
-    if (hasData) netEl.setAttribute("data-explain", "Since " + fmtRunDateShort(series.firstDate) + ", the first successful run shown");
-    row.appendChild(netEl);
-
-    var bars = el("div", { class: "growth-bars" });
-    bars.innerHTML = deltaBarsSvg(series.slots);
-    row.appendChild(bars);
-    return row;
-  }
-
-  // Most recent run that actually has a triple count for this graph --
-  // normally just the latest run, but falls back if that one happened to
-  // fail before producing a snapshot for this particular graph.
-  function latestBreakdown(runs, iri) {
-    for (var i = runs.length - 1; i >= 0; i--) {
-      var r = runs[i];
-      if (r.graph_counts && typeof r.graph_counts[iri] === "number") {
-        return {
-          subjects: r.graph_subject_counts ? r.graph_subject_counts[iri] : undefined,
-          predicates: r.graph_predicate_counts ? r.graph_predicate_counts[iri] : undefined,
-          objects: r.graph_object_counts ? r.graph_object_counts[iri] : undefined
-        };
-      }
-    }
-    return null;
-  }
-
-  // Same, summed across every graph, for the "all graphs combined" row.
-  // Unlike the triple-count combined row (safe to sum -- triples are
-  // genuinely partitioned per named graph), summing distinct subject/
-  // predicate/object IRIs across graphs can double-count ones shared
-  // between pipelines (e.g. biblio-etl and authorities-etl's shared
-  // person: IRIs) -- fine here since this only feeds a rough
-  // composition percentage, not a count presented as authoritative.
-  function combinedLatestBreakdown(runs, graphIris) {
-    var latest = runs[runs.length - 1];
-    if (!latest) return null;
-    function sumField(field) {
-      if (!latest[field]) return undefined;
-      var total = 0, any = false;
-      graphIris.forEach(function (iri) {
-        if (typeof latest[field][iri] === "number") { total += latest[field][iri]; any = true; }
-      });
-      return any ? total : undefined;
-    }
-    return {
-      subjects: sumField("graph_subject_counts"),
-      predicates: sumField("graph_predicate_counts"),
-      objects: sumField("graph_object_counts")
-    };
-  }
-
-  function growthTableHeadEl(sinceDate, noun) {
-    var head = el("div", { class: "growth-table-head" });
-    head.appendChild(el("div", { text: "Graph" }));
-    head.appendChild(el("div", { text: "Current " + noun }));
-    head.appendChild(el("div", { text: "Net change" }));
-    head.appendChild(el("div", { text: "Daily change" }));
-    return head;
-  }
-
-  // Raw triple count is a shallow growth signal -- a pipeline re-asserting
-  // the same records more verbosely looks identical to real growth. These
-  // three are alternate lenses over the same per-run snapshot: distinct
-  // subjects is the actual entity/record count (new books, new people, not
-  // just more facts about existing ones), distinct predicates is how varied
-  // the schema usage is (should stay flat day-to-day; a jump means a
-  // pipeline started asserting a genuinely new field). Only the triple
-  // count is safe to sum into an "all graphs combined" row -- subject/
-  // predicate IRIs can be shared across graphs (e.g. biblio-etl and
-  // authorities-etl's shared person: IRIs), so summing distinct counts
-  // across graphs would double-count them.
-  var GROWTH_METRICS = [
-    { key: "graph_counts", label: "Triples", noun: "triples", combined: true },
-    { key: "graph_subject_counts", label: "Subjects (entities)", noun: "subjects", combined: false },
-    { key: "graph_predicate_counts", label: "Predicates (properties)", noun: "predicates", combined: false }
-  ];
-
-  // One tooltip div shared by every bar and every total figure in the
-  // view, positioned on mouse move and driven by delegated events on the
-  // table so it works for elements added after the initial render too.
-  // Two independent sources feed it: a bar's data-delta/data-date (one
-  // day's change), or a total's data-breakdown (that graph's S/P/O
-  // composition) -- whichever the hovered element carries.
-  function growthTooltipText(t) {
-    if (!t || !t.getAttribute) return null;
-    if (t.hasAttribute("data-delta")) return t.getAttribute("data-delta") + " · " + t.getAttribute("data-date");
-    if (t.hasAttribute("data-breakdown")) return t.getAttribute("data-breakdown");
-    if (t.hasAttribute("data-explain")) return t.getAttribute("data-explain");
-    return null;
-  }
-
-  function attachGrowthTooltip(table) {
-    var tooltip = el("div", { class: "chart-tooltip" });
-    table.parentNode.insertBefore(tooltip, table.nextSibling);
-    table.addEventListener("mouseover", function (e) {
-      var text = growthTooltipText(e.target);
-      if (!text) return;
-      tooltip.textContent = text;
-      tooltip.classList.add("visible");
-    });
-    table.addEventListener("mousemove", function (e) {
-      if (!tooltip.classList.contains("visible")) return;
-      tooltip.style.left = e.clientX + "px";
-      tooltip.style.top = (e.clientY - 10) + "px";
-    });
-    table.addEventListener("mouseout", function (e) {
-      if (growthTooltipText(e.target)) tooltip.classList.remove("visible");
-    });
-  }
-
-  function renderGrowthTable(container, runs, metric) {
-    clear(container);
-    var withCounts = runs.filter(function (r) { return r[metric.key]; });
-    if (withCounts.length < 2) {
-      container.appendChild(el("div", { class: "column-empty", text: "Need at least two nightly runs with recorded " + metric.noun + " counts to show day-over-day change — check back after tomorrow’s 03:00 harvest." }));
-      return;
-    }
-
-    var table = el("div", { class: "growth-table" });
-    var dates = withCounts.map(function (r) { return r.started_at; });
-    table.appendChild(growthTableHeadEl(dates[0], metric.noun));
-
-    var graphIris = {};
-    withCounts.forEach(function (r) { Object.keys(r[metric.key]).forEach(function (g) { graphIris[g] = true; }); });
-
-    if (metric.combined) {
-      var combinedSeries = successSeries(withCounts, function (r) {
-        return Object.keys(r[metric.key]).reduce(function (s, g) { return s + r[metric.key][g]; }, 0);
-      }, runSucceeded);
-      var combinedBreakdown = combinedLatestBreakdown(runs, Object.keys(graphIris));
-      table.appendChild(growthRowEl({
-        label: "All graphs combined", color: "#294a60",
-        sub: "Every pipeline’s named graph, summed together. Only nights where every pipeline succeeded count."
-      }, combinedSeries, combinedBreakdown));
-    }
-
-    Object.keys(graphIris).map(graphInfo).sort(function (a, b) {
-      return a.label.localeCompare(b.label);
-    }).forEach(function (info) {
-      var series = successSeries(withCounts, function (r) { return r[metric.key][info.iri]; }, function (r) {
-        return graphPipelineOk(r, info.iri);
-      });
-      table.appendChild(growthRowEl(info, series, latestBreakdown(runs, info.iri)));
-    });
-
-    var withInterlink = runs.filter(function (r) { return typeof r.interlinked_authority_iris === "number"; });
-    if (withInterlink.length >= 2) {
-      var ilSeries = successSeries(withInterlink, function (r) { return r.interlinked_authority_iris; }, runSucceeded);
-      table.appendChild(growthRowEl({
-        label: "Authority IRIs interlinked with other graphs", color: "#7c5ba0",
-        sub: "Authority-graph IRIs (people, places, terms) that also have data asserted in at least one other pipeline’s graph — the connective tissue between pipelines."
-      }, ilSeries));
-    }
-
-    container.appendChild(table);
-    attachGrowthTooltip(table);
-  }
-
-  function renderGrowth() {
-    clear(mainEl);
-    var wrap = el("div", { class: "home-dash" });
-    wrap.appendChild(el("h1", { text: "Graph Delta" }));
-    wrap.appendChild(el("p", { text: "Change per graph between successful nightly runs. Green = growth, red = shrinkage, hollow dot = that pipeline didn\u2019t run successfully (the next successful run is compared with the last good one). Hover a bar, total, or name for detail; switch metrics below." }));
-
-    var switcher = el("div", { class: "metric-switcher" });
-    wrap.appendChild(switcher);
-    var tableHolder = el("div", {});
-    var loading = el("div", { class: "dash-loading", text: "Loading growth history…" });
-    tableHolder.appendChild(loading);
-    wrap.appendChild(tableHolder);
-    mainEl.appendChild(wrap);
-
-    fetchRunHistory().then(function (runs) {
-      clear(tableHolder);
-      var activeMetric = GROWTH_METRICS[0];
-      GROWTH_METRICS.forEach(function (metric) {
-        var chip = el("button", { class: "metric-chip" + (metric === activeMetric ? " active" : ""), text: metric.label });
-        chip.addEventListener("click", function () {
-          if (metric === activeMetric) return;
-          activeMetric = metric;
-          Array.prototype.forEach.call(switcher.children, function (c) { c.classList.remove("active"); });
-          chip.classList.add("active");
-          renderGrowthTable(tableHolder, runs, metric);
-        });
-        switcher.appendChild(chip);
-      });
-      renderGrowthTable(tableHolder, runs, activeMetric);
-    }).catch(function (err) {
-      clear(tableHolder);
-      tableHolder.appendChild(el("div", { class: "column-empty", text: "Couldn’t load growth history: " + err.message }));
-    });
   }
 
   // ---------- Rendering: home dashboard ----------
